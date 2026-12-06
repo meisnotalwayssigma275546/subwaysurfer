@@ -246,7 +246,7 @@
     var v = i("progress-amount");
     v.innerText = "0%";
     var y = i("progress-comment");
-    y.innerText = "Loading";
+    y.innerText = "Press Shift + 545667 For the Cinematic Unity Explorer!";
     var b = i("slideshow-images"),
         x = i("slideshow-nav"),
         S = i("game-container"),
