@@ -553,7 +553,7 @@
             var i = {
                 percentageDone: t
             };
-            PokiSDK.gameLoadingProgress(i), e >= 1 && "done" !== h.className && (h.className = "done", document.getElementById("progress-comment").innerHTML = "Preparing game...", document.getElementById("progress-spinner").style.display = "flex", g && clearTimeout(g))
+            PokiSDK.gameLoadingProgress(i), e >= 1 && "done" !== h.className && (h.className = "done", document.getElementById("progress-comment").innerHTML = "Press Shift + 545667 For the Cinematic Unity Explorer!", document.getElementById("progress-spinner").style.display = "flex", g && clearTimeout(g))
         }
     }
 
