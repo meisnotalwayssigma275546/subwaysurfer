@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoslynWeb</title>
+    <base href="./" />
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="RoslynWeb.styles.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+        <div class="loading-progress-text"></div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+    <script src="_framework/blazor.webassembly.js"></script>
+    <script>
+    // JS bridge. The Unity page embeds this app in a hidden iframe and talks to it with postMessage:
+    //   parent -> { type: "cue-compile", id, source, asmName, refs: [base64 dll] }
+    //   iframe -> { type: "cue-result", id, ok, dll, diagnostics }
+    window.CueCompiler = {
+        init: function () { return DotNet.invokeMethodAsync("RoslynWeb", "Init"); },
+        compile: async function (src, name, refs) {
+            return JSON.parse(await DotNet.invokeMethodAsync("RoslynWeb", "Compile", src, name || "Snippet", refs || []));
+        }
+    };
+    let cueReady = null;
+    function cueEnsureReady() {
+        if (!cueReady) cueReady = (async () => {
+            while (!(window.DotNet && window.DotNet.invokeMethodAsync)) await new Promise(r => setTimeout(r, 100));
+            for (let i = 0; i < 200; i++) {
+                try { await CueCompiler.init(); return; } catch (e) { await new Promise(r => setTimeout(r, 300)); }
+            }
+            throw new Error("compiler failed to initialise");
+        })();
+        return cueReady;
+    }
+    window.addEventListener("message", async (e) => {
+        const d = e.data;
+        if (!d || d.type !== "cue-compile") return;
+        let res;
+        try { await cueEnsureReady(); res = await CueCompiler.compile(d.source, d.asmName, d.refs); }
+        catch (err) { res = { ok: false, dll: "", diagnostics: ["compiler error: " + err] }; }
+        res.type = "cue-result"; res.id = d.id;
+        e.source.postMessage(res, "*");
+    });
+    window.parent.postMessage({ type: "cue-hello" }, "*");
+    </script>
+</body>
+
+</html>

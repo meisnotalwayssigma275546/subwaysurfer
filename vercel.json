@@ -1,0 +1,30 @@
+{
+  "redirects": [
+    { "source": "/classic", "destination": "/classic/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/classic/", "destination": "/classic/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/classic/Build/(.*)\\.unityweb",
+      "headers": [{ "key": "Content-Type", "value": "application/octet-stream" }]
+    },
+    {
+      "source": "/classic/(.*)\\.wasm",
+      "headers": [{ "key": "Content-Type", "value": "application/wasm" }]
+    },
+    {
+      "source": "/classic/Build/(.*)\\.json",
+      "headers": [{ "key": "Content-Type", "value": "application/json" }]
+    },
+    {
+      "source": "/classic/roslyn/(.*)\\.dll",
+      "headers": [{ "key": "Content-Type", "value": "application/octet-stream" }]
+    },
+    {
+      "source": "/roslyn/(.*)\\.dll",
+      "headers": [{ "key": "Content-Type", "value": "application/octet-stream" }]
+    }
+  ]
+}

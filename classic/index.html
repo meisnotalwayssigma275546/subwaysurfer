@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Subway Surfers (Classic)</title>
+    <script type="text/javascript" src="4399.js"></script>
+    <script>
+        window.config = {
+            loader: 'unity',
+            debug: false,
+            maxRatio: 10,
+            minRatio: 0.1,
+
+            title: 'Subway Surfers (Classic)',
+            numScreenshots: 4,
+            thumbnail: 'icon_upscaled.png',
+
+            unityVersion: '2019.4.41f2',
+            unityWebglBuildUrl: 'Build\/ss_webgl.json',
+
+            fileSize: 80,
+            cachedDecompressedFileSizes: {
+                'ss_webgl.data.unityweb': 38471744,
+                'ss_webgl.wasm.code.unityweb': 43890823,
+                'ss_webgl.wasm.framework.unityweb': 619478,
+            },
+        };
+    </script>
+</head>
+
+<body>
+    <script src="./master-loader.js"></script>
+    
+    <script type="text/javascript">
+       window.SDK_OPTIONS = {
+          gameId: "4i34j6xes2vdim7k55nky9w8s7wp1m75",
+          onEvent: function (awdwqdwqdwqdwqdwqdwd) {
+             switch (awdwqdwqdwqdwqdwqdwd.name) {
+                case "SDK_GAME_PAUSE":
+                   // pause game logic / mute audio
+                   break;
+                case "SDK_GAME_START":
+                   // advertisement done, resume game logic and unmute audio
+                   break;
+                case "SDK_READY":
+                   // when sdk is ready
+                   break;
+             }
+          }
+       };
+    (function (a, b, c) {
+       var d = a.getElementsByTagName(b)[0];
+       a.getElementById(c) || (a = a.createElement(b), a.id = c, a.src = "https://api.gamemonetize.com/sdk.js", d.parentNode.insertBefore(a, d))
+    })(document, "script", "gamemonetize-sdk"); 
+    </script>
+    
+    <script type="text/javascript">
+        function google_analytics() {
+            if (typeof sdk !== 'undefined' && typeof sdk.showBanner !== 'undefined') {
+                sdk.showBanner();
+            }
+        };
+
+        function google_analytics_ID() {
+            if (typeof sdk !== 'undefined' && typeof sdk.showBanner !== 'undefined') {
+                sdk.showBanner();
+            }
+        };
+        setTimeout(function() {
+            google_analytics();
+        }, 1000);
+        setInterval(function() {
+            google_analytics_ID();
+        }, 65000);
+    </script>
+
+    
+</body>
+
+</html>
