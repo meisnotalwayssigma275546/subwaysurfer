@@ -94,4 +94,22 @@
             console.log('[classic-paste] injected ' + text.length + ' chars');
         }
     }, true);
+
+    // Copy OUT of the game: the game keeps window.__cueCopyText up to date with the focused CUE text field (selection, or the
+    // whole text when nothing is selected). A browser only allows clipboard writes inside the user's copy/cut event, so answer it here.
+    function onCopyOrCut(e) {
+        var text = window.__cueCopyText;
+        if (!text || isVisibleTextInput(e.target) || !e.clipboardData) {
+            return;
+        }
+        try {
+            e.clipboardData.setData('text/plain', text);
+            e.preventDefault();
+            if (window.console && console.log) {
+                console.log('[classic-copy] copied ' + text.length + ' chars');
+            }
+        } catch (err) {}
+    }
+    document.addEventListener('copy', onCopyOrCut, true);
+    document.addEventListener('cut', onCopyOrCut, true);
 })();

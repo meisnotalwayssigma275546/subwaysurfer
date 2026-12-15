@@ -246,7 +246,7 @@
     var v = i("progress-amount");
     v.innerText = "0%";
     var y = i("progress-comment");
-    y.innerText = "Press Shift + 545667 For the Cinematic Unity Explorer!";
+    y.innerText = "Loading";
     var b = i("slideshow-images"),
         x = i("slideshow-nav"),
         S = i("game-container"),
@@ -543,7 +543,7 @@
     }
 
     function r() {
-        d.style.display = "block", u.style.display = "none", i(), PokiSDK.gameLoadingFinished(), window.removeSlideshowEventListeners(), g && clearTimeout(g)
+        setTimeout(function () { d.style.display = "block", u.style.display = "none", i(), PokiSDK.gameLoadingFinished(), window.removeSlideshowEventListeners(), g && clearTimeout(g) }, 3700)
     }
 
     function a(n, e) {
@@ -553,7 +553,7 @@
             var i = {
                 percentageDone: t
             };
-            PokiSDK.gameLoadingProgress(i), e >= 1 && "done" !== h.className && (h.className = "done", document.getElementById("progress-comment").innerHTML = "Press Shift + 545667 For the Cinematic Unity Explorer!", document.getElementById("progress-spinner").style.display = "flex", g && clearTimeout(g))
+            PokiSDK.gameLoadingProgress(i), e >= 1 && "done" !== h.className && (h.className = "done", document.getElementById("progress-comment").innerHTML = "Preparing game...", document.getElementById("progress-spinner").style.display = "flex", g && clearTimeout(g))
         }
     }
 

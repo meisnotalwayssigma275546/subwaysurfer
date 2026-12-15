@@ -12,7 +12,7 @@ if (!window.config.unityWebglLoaderUrl) {
     var versionSplit = window.config.unityVersion ? window.config.unityVersion.split(".") : [],
         year = versionSplit[0],
         minor = versionSplit[1];
-    window.config.unityWebglLoaderUrl = "./UnityLoader.2019.2.js"
+    window.config.unityWebglLoaderUrl = "./UnityLoader.js"
 }
 var sdkScript = document.createElement("script");
 sdkScript.src = "./poki-sdk.js", sdkScript.onload = function() {
