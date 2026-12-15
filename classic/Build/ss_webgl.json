@@ -2,9 +2,9 @@
 "companyName": "Kiloo Games",
 "productName": "Subway Surf",
 "productVersion": "1.4.2",
-"dataUrl": "ss_webgl.data.unityweb?v=final",
-"wasmCodeUrl": "ss_webgl.wasm.code.unityweb?v=final",
-"wasmFrameworkUrl": "ss_webgl.wasm.framework.unityweb?v=final",
+"dataUrl": "ss_webgl.data.unityweb?v=uisize",
+"wasmCodeUrl": "ss_webgl.wasm.code.unityweb?v=uisize",
+"wasmFrameworkUrl": "ss_webgl.wasm.framework.unityweb?v=uisize",
 "graphicsAPI": [
 "WebGL 2.0",
 "WebGL 1.0"
